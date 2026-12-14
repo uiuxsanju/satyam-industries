@@ -42,7 +42,7 @@
 --hd:Anek,"Nirmala UI","Telugu Sangam MN",sans-serif;
 --bd:NotoTe,"Nirmala UI","Telugu Sangam MN",sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.75 var(--bd);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -267,7 +267,7 @@ dialog .btn{width:100%}
 }
 /* phone */
 @media (max-width:640px){
- body{font-size:16px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ body{font-size:16px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
  section{padding:64px 0}
  .wrap{width:min(100% - 32px,1200px)}
  .bar{height:64px}
@@ -321,9 +321,11 @@ dialog .btn{width:100%}
  .final{padding:64px 0}
  .final .btn{flex:1 1 100%}
  footer .grid{grid-template-columns:1fr;gap:28px}
- .dock{display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fffaf1f2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--rule)}
- .dock .btn{min-height:52px}
- .dock .call{width:52px;padding:0;background:var(--ivory);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
+ .dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fffaf1f2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--rule)}
+ .dock .btn{min-height:48px;padding:6px 10px;font-size:16px;gap:8px}
+ .dock .btn svg{width:20px;height:20px}
+ .dock .call{background:#c62828;color:#fff}
+ .dock .call:hover{background:#a51f1f}
 }
 .dots{display:none;justify-content:center;gap:8px}
 .dots button{width:8px;height:8px;border-radius:50%;background:var(--rule);padding:0;transition:width .2s,background .2s}
@@ -494,8 +496,8 @@ dialog .btn{width:100%}
 </footer>
 
 <div class="dock">
- <a class="btn call" href="tel:+919063269790" aria-label="కాల్ చేయండి"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
- <a class="btn wa" data-wa="general">WhatsAppలో Order చేయండి</a>
+ <a class="btn call" href="tel:+919063269790"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call చేయండి</a>
+ <a class="btn wa" data-wa="general"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp</a>
 </div>
 
 
