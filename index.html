@@ -111,8 +111,8 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .slide figcaption small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 13px var(--hd);color:var(--muted)}
 .slide figcaption b{font:700 19px var(--hd)}
 .slide figcaption em{font:700 22px var(--hd);font-style:normal;color:var(--red);white-space:nowrap}
-.slide figcaption .go{display:inline-flex;align-items:center;text-decoration:none;background:var(--red)!important}
-.slide figcaption button,.slide figcaption .go{min-height:44px;padding:6px 16px;border-radius:999px;background:var(--wa);color:#fff;font:600 15px var(--hd)}
+.slide figcaption .go{background:var(--red)!important}
+.slide figcaption a{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:6px 16px;border-radius:999px;background:var(--wa);color:#fff;font:600 15px var(--hd)}
 .sctl{position:absolute;left:24px;bottom:28px;display:flex;align-items:center;gap:12px;z-index:2}
 .hdots{display:flex;gap:6px;padding:10px 12px;border-radius:999px;background:#21191566;backdrop-filter:blur(6px)}
 .hdots button{width:8px;height:8px;padding:0;border-radius:4px;background:#ffffff8c;transition:width .3s;position:relative;overflow:hidden}
@@ -174,6 +174,7 @@ section{padding:96px 0}
 .opt h3{color:#fff}
 .opt p{margin:0;color:#c4c3cc;font-size:15px}
 .opt svg{grid-column:1/-1;width:100%;height:auto;margin-top:14px}
+.opt .wbtn{grid-column:1/-1;min-height:46px;font-size:15px;margin-top:8px}
 .opt .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .opt .tags span{font:500 14px var(--hd);padding:4px 12px;border-radius:999px;background:#ffffff12;color:#fff}
 .fit .cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:36px;padding:22px 26px;border-radius:20px;background:#ffffff0d}
@@ -192,9 +193,9 @@ section{padding:96px 0}
 .areas{background:var(--sand)}
 .areas .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips button{min-height:48px;padding:8px 18px;border-radius:999px;background:var(--paper);font:600 16px var(--hd);display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
-.chips button small{font:500 12px var(--hd);color:var(--muted)}
-.chips button:hover{background:var(--ink);color:#fff}.chips button:hover small{color:#cfc6b8}
+.chips a{text-decoration:none;color:inherit;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--paper);font:600 16px var(--hd);display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.chips a small{font:500 12px var(--hd);color:var(--muted)}
+.chips a:hover{background:var(--ink);color:#fff}.chips a:hover small{color:#cfc6b8}
 .chips .other{background:transparent;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
 
 /* founder */
@@ -275,8 +276,7 @@ dialog .btn{width:100%}
  .slide img{object-position:85% 60%}
  .slide figcaption{left:10px;right:10px;bottom:62px;padding:8px 8px 8px 14px;gap:10px;border-radius:16px}
  .slide figcaption b{font-size:17px}.slide figcaption em{font-size:19px}
- .slide figcaption .go{display:inline-flex;align-items:center;text-decoration:none;background:var(--red)!important}
-.slide figcaption button,.slide figcaption .go{padding:6px 14px;font-size:14px}
+ .slide figcaption a{padding:6px 14px;font-size:14px}
  .sctl{left:10px;right:10px;bottom:12px;justify-content:space-between}
  .hero .copy{padding:22px 16px 20px}
  .hero .eyebrow{margin-bottom:8px;font-size:14px}
@@ -316,7 +316,7 @@ dialog .btn{width:100%}
  .steps li::before{position:absolute;left:0;top:0;margin:0}
  .steps li:not(:last-child)::after{top:54px;bottom:-26px;left:27px;right:auto;border-top:0;border-left:1.5px dashed var(--rule)}
  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .chips button{flex-direction:column;align-items:flex-start;gap:0;border-radius:16px;padding:10px 14px;line-height:1.4;text-align:left}
+ .chips a{flex-direction:column;align-items:flex-start;gap:0;border-radius:16px;padding:10px 14px;line-height:1.4;text-align:left}
  .founder blockquote{font-size:20px}
  .final{padding:64px 0}
  .final .btn{flex:1 1 100%}
@@ -346,7 +346,7 @@ dialog .btn{width:100%}
    <a href="#areas">Delivery<small>డెలివరీ</small></a>
    <a href="#founder">About<small>మా గురించి</small></a>
   </nav>
-  <a class="btn wa" href="https://wa.me/919063269790" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp</a>
+  <a class="btn wa" data-wa="general"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp</a>
   <button id="menu" aria-label="మెనూ" aria-expanded="false" aria-controls="nav"><span></span></button>
  </div>
 </header>
@@ -361,7 +361,7 @@ dialog .btn{width:100%}
    <p class="en lead-en" lang="en">Strong iron stands, delivered and fitted at your home. Total price told upfront.</p>
    <div class="acts">
     <a class="btn" href="#models">Models చూడండి</a>
-    <button class="btn line" data-order="0">WhatsApp Order</button>
+    <a class="btn line" data-wa="general">WhatsApp Order</a>
    </div>
    <div class="meta">
     <span><b>₹999</b>Starting price</span>
@@ -420,7 +420,7 @@ dialog .btn{width:100%}
    <div class="opts" id="opts"></div>
    <div class="cta">
     <p>కొలత తెలియకపోతే పర్వాలేదు. మీ పిట్టగోడ ఫోటో పంపండి, సరైన ఫిట్టింగ్ మేమే చెబుతాం.</p>
-    <a class="btn wa" href="https://wa.me/919063269790?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%21%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AA%E0%B0%BF%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B0%97%E0%B1%8B%E0%B0%A1%20%E0%B0%AB%E0%B1%8B%E0%B0%9F%E0%B1%8B%20%E0%B0%AA%E0%B0%82%E0%B0%AA%E0%B1%81%E0%B0%A4%E0%B1%81%E0%B0%A8%E0%B1%8D%E0%B0%A8%E0%B0%BE%E0%B0%A8%E0%B1%81." target="_blank" rel="noopener">గోడ ఫోటో పంపండి</a>
+    <a class="btn wa" data-wa="wallphoto">గోడ ఫోటో పంపండి</a>
    </div>
   </div>
  </section>
@@ -430,7 +430,7 @@ dialog .btn{width:100%}
   <div class="wrap">
    <div class="head"><div><div class="eyebrow">How to Order · ఆర్డర్ ఎలా</div><h2>3 సులభమైన Steps</h2><p class="h2en" lang="en">Order in 3 easy steps</p></div></div>
    <ol class="steps">
-    <li><h3>మోడల్ ఎంచుకోండి <small>Choose model</small></h3><p>పేరు, ఫోన్, ఊరు ఇవ్వండి. WhatsApp మెసేజ్ దానంతటదే తయారవుతుంది.</p></li>
+    <li><h3>మోడల్ ఎంచుకోండి <small>Choose model</small></h3><p>Order బటన్ నొక్కండి. ధరల list తో WhatsApp మెసేజ్ రెడీ అవుతుంది, Send నొక్కండి.</p></li>
     <li><h3>మొత్తం ధర తెలుసుకోండి <small>Get total price</small></h3><p>రవాణాతో కలిపి మొత్తం ధర చెబుతాం. నచ్చితేనే ఆర్డర్ ఖరారు.</p></li>
     <li><h3>తెచ్చి బిగిస్తాం <small>Delivery &amp; fitting</small></h3><p>స్టాండ్ మీ ఇంటికి తెచ్చి, మీ గోడకు సరిపడే బోల్ట్‌తో బిగిస్తాం.</p></li>
    </ol>
@@ -442,7 +442,7 @@ dialog .btn{width:100%}
    <div>
     <div class="eyebrow">Delivery Areas · డెలివరీ</div>
     <h2>మీ ఊరికి తెస్తాం</h2><p class="h2en" lang="en">We deliver to your village</p>
-    <p class="lede">ఈ 11 మండలాలకు ఎక్కువగా డెలివరీ చేస్తాం. మీ ఊరు లేకపోయినా అడగండి. మీ మండలం నొక్కితే ఆర్డర్ ఫారం తెరుచుకుంటుంది.</p><p class="en" lang="en">We mainly deliver to these 11 mandals, but ask even if yours is not listed. Tap your mandal to order.</p>
+    <p class="lede">ఈ 11 మండలాలకు ఎక్కువగా డెలివరీ చేస్తాం. మీ ఊరు లేకపోయినా అడగండి. మీ మండలం నొక్కితే WhatsApp మెసేజ్ రెడీ అవుతుంది.</p><p class="en" lang="en">We mainly deliver to these 11 mandals, but ask even if yours is not listed. Tap your mandal to send a WhatsApp message.</p>
    </div>
    <div class="chips" id="chips"></div>
   </div>
@@ -465,7 +465,7 @@ dialog .btn{width:100%}
    <h2>మీ స్టాండ్ ఈ రోజే బుక్ చేసుకోండి</h2><p class="h2en" lang="en">Book your stand today</p>
    <p>ధర, డెలివరీ, ఫిట్టింగ్ గురించి ఏ ప్రశ్న అయినా నేరుగా అడగండి. ఫోన్ / WhatsApp: +91 90632 69790</p>
    <div class="acts">
-    <button class="btn wa" data-order="0">WhatsApp Order</button>
+    <a class="btn wa" data-wa="general">WhatsApp Order</a>
     <a class="btn line" href="tel:+919063269790">Call Now · కాల్ చేయండి</a>
    </div>
   </div>
@@ -495,22 +495,9 @@ dialog .btn{width:100%}
 
 <div class="dock">
  <a class="btn call" href="tel:+919063269790" aria-label="కాల్ చేయండి"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
- <button class="btn wa" data-order="current">WhatsAppలో Order చేయండి</button>
+ <a class="btn wa" data-wa="general">WhatsAppలో Order చేయండి</a>
 </div>
 
-<dialog id="box" aria-labelledby="boxTitle">
- <form id="request" novalidate>
-  <div class="dtop"><h3 id="boxTitle">Order వివరాలు</h3><button type="button" class="x" aria-label="మూసివేయండి" data-close>×</button></div>
-  <div class="pick"><img id="pickImg" src="images/t-angle-320.webp" alt="" width="64" height="64"><select id="model" aria-label="మోడల్"></select><b id="amount"></b></div>
-  <label>మీ పేరు · Name<input id="customer" required autocomplete="name"></label>
-  <label>మొబైల్ నంబర్ · Mobile<input id="mobile" required type="tel" inputmode="numeric" autocomplete="tel" pattern="(\+91[ -]?)?[6-9][0-9]{9}" placeholder="10 అంకెల నంబర్"></label>
-  <label>ఊరు, మండలం, PIN Code<input id="place" required list="mandals" placeholder="ఉదా: Bobbili Mandal, 535558"></label>
-  <datalist id="mandals"></datalist>
-  <p class="hint">రవాణా ఖర్చు అదనం. బటన్ నొక్కితే WhatsApp తెరుచుకుంటుంది, అక్కడ Send నొక్కండి.</p>
-  <p id="err" role="alert"></p>
-  <button class="btn wa" type="submit">Send on WhatsApp</button>
- </form>
-</dialog>
 
 <script>
 {
@@ -539,7 +526,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 $("#rail").innerHTML=items.map((it,i)=>`<article class="prod" data-k="${it.k}">
  <div class="ph"><img src="images/${it.img}-320.webp" srcset="images/${it.img}-320.webp 320w, images/${it.img}.webp 627w" sizes="(max-width:640px) 78vw, (max-width:1080px) 45vw, 25vw" width="627" height="627" loading="lazy" alt="${it.en} బట్టలు ఆరేసే స్టాండ్"><span class="chip${it.best?" best":""}">${it.chip}</span></div>
  <div class="txt"><div class="row"><h3>${it.n}</h3><span class="price">₹${it.p}</span></div><div class="en">${it.en}</div>
- <p>${it.d}</p><button class="btn" data-order="${i}">Order చేయండి</button></div></article>`).join("");
+ <p>${it.d}</p><a class="btn" data-wa="m:${i}">Order చేయండి</a></div></article>`).join("");
 $("#dots").innerHTML=items.map((it,i)=>`<button aria-label="${it.en}" aria-current="${!i}"></button>`).join("");
 $("#pl").innerHTML=items.map(it=>`<li><span>${it.en}</span><b>₹${it.p}</b></li>`).join("");
 
@@ -554,11 +541,11 @@ $("#opts").innerHTML=walls.map(w=>{const b=w.bolt*20,x=200-w.w/2;return `<div cl
   <path stroke="#dfe4ea" stroke-width="2.5" d="${Array.from({length:Math.floor(b/8)},(_,k)=>`M${k*8} 0l5 16`).join(" ")}"/>
   <rect x="-10" y="-11" width="20" height="38" rx="4" fill="#f6efe3"/><rect x="${b-10}" y="-9" width="18" height="34" rx="4" fill="#e9e4d8"/></g>
  </svg>
+ <a class="btn wa wbtn" data-wa="wall:${w.in}">${w.in}″ గోడకు Order</a>
  <div class="tags"><span>బోల్ట్ ${w.bolt}″</span><span>క్లాంప్ గాడి ${w.groove}″</span><span>T-Angle · L-Angle</span></div></div>`}).join("");
 
-$("#chips").innerHTML=places.map(([te,en])=>`<button data-area="${en}">${te}<small>${en}</small></button>`).join("")
- +`<button class="other" data-area="">ఇతర ఊరు<small>Other</small></button>`;
-$("#mandals").innerHTML=places.map(([,en])=>`<option value="${en} Mandal">`).join("");
+$("#chips").innerHTML=places.map(([te,en])=>`<a data-wa="area:${en}">${te}<small>${en}</small></a>`).join("")
+ +`<a class="other" data-wa="area:">ఇతర ఊరు<small>Other</small></a>`;
 
 // optional shop details
 const extra=[];
@@ -566,35 +553,22 @@ if(SHOP.address)extra.push(`<li>చిరునామా: ${esc(SHOP.address)}${
 if(SHOP.hours)extra.push(`<li>సమయం: ${esc(SHOP.hours)}</li>`);
 $("#contactList").insertAdjacentHTML("beforeend",extra.join(""));
 
-// order dialog
-const box=$("#box"),model=$("#model");let current=0;
-items.forEach((it,i)=>model.add(new Option(it.en,i)));
-const sync=()=>{const it=items[model.value];$("#amount").textContent="₹"+it.p;$("#pickImg").src=`images/${it.img}-320.webp`};
-model.onchange=sync;
-function order(i,area){
- current=+i||0;model.value=current;sync();$("#err").textContent="";
- if(area!==undefined)$("#place").value=area?area+" Mandal":"";
- box.showModal();
- (area===""?$("#place"):$("#customer")).focus();
+// WhatsApp: every button opens WhatsApp with a simple list and prices
+let current=0;
+const priceList=["ధరల వివరాలు / Price list:",...items.map((it,i)=>`${i+1}. ${it.en} – ₹${it.p}`),
+ "• Fitting: నట్ & బోల్ట్ తో పిట్టగోడకు (T-Angle, L-Angle)","• Delivery: రవాణా ఖర్చు ఊరిని బట్టి / extra"];
+function waText(kind){
+ const [k,v]=kind.split(":"),L=["నమస్తే Satyam Industries!"];
+ if(k==="m"){const it=items[v];L.push("","నాకు ఈ మోడల్ కావాలి / I want:",`• ${it.en} – ₹${it.p}`,"","మా ఊరు / Village: ","")}
+ else if(k==="area")L.push("",`మా ఊరు / Village: ${v?v+" Mandal":""}`,"మోడల్ / Model: ","");
+ else if(k==="wall"){const w=walls.find(x=>x.in==v);L.push("",`మా పిట్టగోడ / Wall: ${w.in} inch (${w.bolt}″ bolt)`,"మోడల్ / Model: T-Angle / L-Angle","మా ఊరు / Village: ","")}
+ else if(k==="wallphoto")L.push("","మా పిట్టగోడ ఫోటో పంపుతున్నాను. ఏ ఫిట్టింగ్ సరిపోతుందో చెప్పండి.","Sending my wall photo for fitting advice.","");
+ else L.push("","స్టాండ్ గురించి వివరాలు కావాలి / Enquiry:","");
+ L.push(...priceList,"","దయచేసి delivery తో కలిపి మొత్తం ధర చెప్పండి.","Please share the total cost with delivery.");
+ return L.join("\n");
 }
-document.addEventListener("click",e=>{
- const o=e.target.closest("[data-order]");
- if(o){order(o.dataset.order==="current"?current:o.dataset.order);return}
- const a=e.target.closest("[data-area]");
- if(a){order(current,a.dataset.area);return}
- if(e.target.closest("[data-close]"))box.close();
-});
-box.addEventListener("click",e=>{if(e.target!==box)return;const r=box.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()});
-$("#request").addEventListener("submit",e=>{
- e.preventDefault();
- const bad=$$("#request input").find(x=>!x.value.trim()||!x.checkValidity());
- if(bad){$("#err").textContent=bad.id==="mobile"?"సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.":"దయచేసి అన్ని వివరాలు నింపండి.";bad.focus();return}
- const it=items[model.value];
- const msg=["నమస్తే సత్యం ఇండస్ట్రీస్!",`నాకు కావాల్సిన మోడల్: ${it.en} (₹${it.p})`,`పేరు: ${$("#customer").value.trim()}`,`మొబైల్: ${$("#mobile").value.trim()}`,`ఊరు: ${$("#place").value.trim()}`,"మా ఊరికి రవాణాతో కలిపి మొత్తం ధర చెప్పండి."].join("\n");
- const a=document.createElement("a");a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();
- box.close();
-});
+const waLink=kind=>`https://wa.me/${PHONE}?text=${encodeURIComponent(waText(kind))}`;
+const wireWA=()=>$$("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 
 // filter
 $$(".seg button").forEach(b=>b.onclick=()=>{
@@ -616,7 +590,7 @@ rail.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"
 // hero slider
 const track=$("#track"),hd=$("#hdots");
 track.insertAdjacentHTML("beforeend",items.map((it,i)=>`<figure class="slide prod-slide"><img src="images/${it.img}.webp" width="627" height="627" loading="lazy" alt="${it.en} బట్టలు ఆరేసే స్టాండ్">
- <figcaption><span><small>${it.chip}</small><b>${it.n}</b></span><em>₹${it.p}</em><button data-order="${i}" aria-label="${it.en} Order">Order</button></figcaption></figure>`).join(""));
+ <figcaption><span><small>${it.chip}</small><b>${it.n}</b></span><em>₹${it.p}</em><a data-wa="m:${i}" aria-label="${it.en} Order">Order</a></figcaption></figure>`).join(""));
 const slides=$$(".slide");
 hd.innerHTML=slides.map((_,i)=>`<button aria-label="స్లైడ్ ${i+1}" aria-current="${!i}"></button>`).join("");
 const hdb=$$("#hdots button"),slider=$("#slider"),DUR=2500;
@@ -625,7 +599,7 @@ const go=i=>{si=(i+slides.length)%slides.length;track.style.transform=`translate
  slides.forEach((sl,k)=>sl.classList.toggle("on",k===si));
  hdb.forEach((d,k)=>{d.setAttribute("aria-current",k===si);if(k===si){d.style.animation="none";void d.offsetWidth;d.style.animation=""}});
  tick()};
-function tick(){clearTimeout(timer);timer=setTimeout(()=>{if(visible&&!document.hidden&&!box.open&&x0===null)go(si+1);else tick()},DUR)}
+function tick(){clearTimeout(timer);timer=setTimeout(()=>{if(visible&&!document.hidden&&x0===null)go(si+1);else tick()},DUR)}
 slider.style.setProperty("--dur",DUR+"ms");
 // swipe / drag (moves only the slider, never the page)
 track.addEventListener("pointerdown",e=>{if(e.button)return;x0=e.clientX;dx=0;moved=false});
@@ -637,17 +611,18 @@ hdb.forEach((b,i)=>b.onclick=()=>go(i));
 track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(si+(e.key==="ArrowRight"?1:-1))}});
 new IntersectionObserver(([e])=>visible=e.isIntersecting,{threshold:.15}).observe(slider);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
-box.addEventListener("close",tick);
 go(0);
 
 // phone: model cards also slide by themselves until the visitor touches them
 const mq=matchMedia("(max-width:640px)");let rTimer,rTouched=false,rVisible=false;
 ["pointerdown","touchstart","wheel"].forEach(ev=>rail.addEventListener(ev,()=>{rTouched=true},{passive:true}));
 new IntersectionObserver(([e])=>rVisible=e.isIntersecting,{threshold:.2}).observe(rail);
-rTimer=setInterval(()=>{if(!mq.matches||rTouched||!rVisible||document.hidden||box.open)return;
+rTimer=setInterval(()=>{if(!mq.matches||rTouched||!rVisible||document.hidden)return;
  const cards=$$(".prod").filter(c=>!c.hidden),at=rail.scrollLeft+rail.clientWidth/2;
  const next=cards.find(c=>c.offsetLeft+c.offsetWidth/2>at+20)||cards[0];
  rail.scrollTo({left:next.offsetLeft-(rail.clientWidth-next.offsetWidth)/2,behavior:"smooth"}) },2500);
+
+wireWA();
 
 // menu
 const nav=$("#nav"),menu=$("#menu");
