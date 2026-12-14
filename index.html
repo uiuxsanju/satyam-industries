@@ -88,13 +88,13 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px}
 #menu[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(86vh,760px)}
-.hero .copy{display:flex;flex-direction:column;justify-content:center;padding:56px 56px 56px max(20px,calc((100vw - 1200px)/2))}
-.hero h1{font-size:clamp(44px,5.6vw,76px);font-weight:750;line-height:1.12;letter-spacing:-.02em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(calc(100vh - 72px),760px)}
+.hero .copy{display:flex;flex-direction:column;justify-content:center;padding:36px 48px 36px max(20px,calc((100vw - 1200px)/2))}
+.hero h1{font-size:clamp(40px,min(4.6vw,8vh),66px);font-weight:750;line-height:1.12;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--red)}
-.hero .lede{margin:22px 0 30px;font-size:19px}
+.hero .lede{margin:18px 0 22px;font-size:18px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px}
-.hero .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:24px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
 .hero .meta b{display:block;font:700 26px/1.2 var(--hd);color:var(--ink)}
 .hero .pic{position:relative;overflow:hidden;background:#cdb894}
 .track{position:absolute;inset:0;display:flex;transition:transform .65s cubic-bezier(.65,0,.35,1);touch-action:pan-y;will-change:transform;cursor:grab}
@@ -121,6 +121,14 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .hdots button[aria-current=true]{width:30px}
 .hdots button[aria-current=true]::after{animation:fill var(--dur,4s) linear forwards}
 
+.h1en{font:600 clamp(18px,1.7vw,24px)/1.4 var(--hd);color:var(--red);margin:10px 0 0}
+.h2en{font:500 clamp(16px,1.5vw,20px)/1.4 var(--hd);color:var(--red);margin:6px 0 0}
+.fit .h2en,.final .h2en{color:var(--gold)}
+.final .h2en{margin:-6px 0 16px}
+p.en{font-size:15px;line-height:1.6;color:var(--muted);margin:8px 0 0;max-width:38em}
+.fit p.en{color:#a9adbd}
+.hero p.lead-en{margin:-14px 0 26px}
+.quote-en{margin:-10px 0 20px!important;font-size:16px!important}
 /* promise strip */
 .promise{background:var(--indigo);color:#e9e4d8}
 .promise .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -277,7 +285,10 @@ dialog .btn{width:100%}
  .hero .lede{font-size:16px;line-height:1.65;margin:10px 0 18px}
  .hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .hero .acts .btn{min-height:50px;padding:8px 10px;font-size:15px}
- .hero .meta{display:none}
+ .hero .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;font-size:13px;line-height:1.4}
+ .hero .meta b{font-size:22px}
+ .hero p.lead-en{margin:-10px 0 18px;font-size:14px}
+ .h1en{margin-top:6px}
  .ikat{margin-top:22px}
  .promise .wrap{grid-template-columns:1fr 1fr}
  .promise div{padding:18px 10px;flex-direction:column;gap:6px;font-size:13px}
@@ -345,7 +356,9 @@ dialog .btn{width:100%}
   <div class="copy">
    <div class="eyebrow">Clothes Drying Stands · మేడపైకి, ఇంట్లోకి</div>
    <h1>బట్టలు ఆరేయడం<br><em>ఇక సులభం.</em></h1>
+   <p class="h1en" lang="en">Drying clothes, made easy.</p>
    <p class="lede">గట్టి ఇనుప స్టాండ్లు, మీ ఊరికే తెచ్చి, మీ పిట్టగోడకు సరిపడేలా మేమే బిగిస్తాం. రవాణాతో కలిపి మొత్తం ధర ముందే చెబుతాం.</p>
+   <p class="en lead-en" lang="en">Strong iron stands, delivered and fitted at your home. Total price told upfront.</p>
    <div class="acts">
     <a class="btn" href="#models">Models చూడండి</a>
     <button class="btn line" data-order="0">WhatsApp Order</button>
@@ -380,8 +393,8 @@ dialog .btn{width:100%}
    <div class="head">
     <div>
      <div class="eyebrow">Our Models · మా మోడల్స్</div>
-     <h2>మీ ఇంటికి ఏది సరిపోతుంది?</h2>
-     <p class="lede">పెద్ద మేడకు T-Angle, గోడ పక్కన L-Angle, తక్కువ ఖర్చుకు Budget, ఇంట్లోకి Foldable.</p>
+     <h2>మీ ఇంటికి ఏది సరిపోతుంది?</h2><p class="h2en" lang="en">Which stand suits your home?</p>
+     <p class="lede">పెద్ద మేడకు T-Angle, గోడ పక్కన L-Angle, తక్కువ ఖర్చుకు Budget, ఇంట్లోకి Foldable.</p><p class="en" lang="en">Big terrace: T-Angle. Beside a wall: L-Angle. Low budget: Budget. Inside the home: Foldable.</p>
     </div>
     <div class="seg" role="group" aria-label="మోడల్స్ ఫిల్టర్">
      <button aria-pressed="true" data-f="all">అన్నీ</button>
@@ -400,8 +413,8 @@ dialog .btn{width:100%}
    <div class="head">
     <div>
      <div class="eyebrow">Wall Fitting · ఫిట్టింగ్</div>
-     <h2>మీ పిట్టగోడ మందం ఎంత?</h2>
-     <p class="lede">T-Angle, L-Angle స్టాండ్లను పిట్టగోడకు నట్, బోల్ట్‌తో బిగిస్తాం. గోడ మందాన్ని బట్టి బోల్ట్ మారుతుంది.</p>
+     <h2>మీ పిట్టగోడ మందం ఎంత?</h2><p class="h2en" lang="en">How thick is your terrace wall?</p>
+     <p class="lede">T-Angle, L-Angle స్టాండ్లను పిట్టగోడకు నట్, బోల్ట్‌తో బిగిస్తాం. గోడ మందాన్ని బట్టి బోల్ట్ మారుతుంది.</p><p class="en" lang="en">We fix T-Angle and L-Angle stands to your parapet wall with nut and bolt. Bolt size depends on wall thickness.</p>
     </div>
    </div>
    <div class="opts" id="opts"></div>
@@ -415,7 +428,7 @@ dialog .btn{width:100%}
 
  <section id="how">
   <div class="wrap">
-   <div class="head"><div><div class="eyebrow">How to Order · ఆర్డర్ ఎలా</div><h2>3 సులభమైన Steps</h2></div></div>
+   <div class="head"><div><div class="eyebrow">How to Order · ఆర్డర్ ఎలా</div><h2>3 సులభమైన Steps</h2><p class="h2en" lang="en">Order in 3 easy steps</p></div></div>
    <ol class="steps">
     <li><h3>మోడల్ ఎంచుకోండి <small>Choose model</small></h3><p>పేరు, ఫోన్, ఊరు ఇవ్వండి. WhatsApp మెసేజ్ దానంతటదే తయారవుతుంది.</p></li>
     <li><h3>మొత్తం ధర తెలుసుకోండి <small>Get total price</small></h3><p>రవాణాతో కలిపి మొత్తం ధర చెబుతాం. నచ్చితేనే ఆర్డర్ ఖరారు.</p></li>
@@ -428,8 +441,8 @@ dialog .btn{width:100%}
   <div class="wrap grid">
    <div>
     <div class="eyebrow">Delivery Areas · డెలివరీ</div>
-    <h2>మీ ఊరికి తెస్తాం</h2>
-    <p class="lede">ఈ 11 మండలాలకు ఎక్కువగా డెలివరీ చేస్తాం. మీ ఊరు లేకపోయినా అడగండి. మీ మండలం నొక్కితే ఆర్డర్ ఫారం తెరుచుకుంటుంది.</p>
+    <h2>మీ ఊరికి తెస్తాం</h2><p class="h2en" lang="en">We deliver to your village</p>
+    <p class="lede">ఈ 11 మండలాలకు ఎక్కువగా డెలివరీ చేస్తాం. మీ ఊరు లేకపోయినా అడగండి. మీ మండలం నొక్కితే ఆర్డర్ ఫారం తెరుచుకుంటుంది.</p><p class="en" lang="en">We mainly deliver to these 11 mandals, but ask even if yours is not listed. Tap your mandal to order.</p>
    </div>
    <div class="chips" id="chips"></div>
   </div>
@@ -440,7 +453,7 @@ dialog .btn{width:100%}
    <div class="ph"><img src="images/founder.webp" width="900" height="506" loading="lazy" alt="సత్యం ఇండస్ట్రీస్ వ్యవస్థాపకులు రాపర్తి నాగరాజు గారు"></div>
    <div>
     <div class="eyebrow">About Us · మా గురించి</div>
-    <blockquote>మేడపై బట్టలు ఆరేసే స్టాండ్ల నుంచి ఇంట్లో మడిచి పెట్టుకునే స్టాండ్ల వరకు, నాలుగు మోడల్స్ తయారు చేసి మీ ఊరికే తెచ్చి బిగిస్తాం.</blockquote>
+    <blockquote>మేడపై బట్టలు ఆరేసే స్టాండ్ల నుంచి ఇంట్లో మడిచి పెట్టుకునే స్టాండ్ల వరకు, నాలుగు మోడల్స్ తయారు చేసి మీ ఊరికే తెచ్చి బిగిస్తాం.</blockquote><p class="en quote-en" lang="en">From terrace drying stands to foldable indoor stands, we make four models and fit them at your home.</p>
     <div class="who"><b>రాపర్తి నాగరాజు</b><span>వ్యవస్థాపకులు &amp; మేనేజింగ్ డైరెక్టర్, సత్యం ఇండస్ట్రీస్</span></div>
    </div>
   </div>
@@ -449,7 +462,7 @@ dialog .btn{width:100%}
  <div class="ikat" aria-hidden="true"></div>
  <section class="final" id="contact">
   <div class="wrap">
-   <h2>మీ స్టాండ్ ఈ రోజే బుక్ చేసుకోండి</h2>
+   <h2>మీ స్టాండ్ ఈ రోజే బుక్ చేసుకోండి</h2><p class="h2en" lang="en">Book your stand today</p>
    <p>ధర, డెలివరీ, ఫిట్టింగ్ గురించి ఏ ప్రశ్న అయినా నేరుగా అడగండి. ఫోన్ / WhatsApp: +91 90632 69790</p>
    <div class="acts">
     <button class="btn wa" data-order="0">WhatsApp Order</button>
