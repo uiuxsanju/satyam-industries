@@ -96,11 +96,24 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
 .hero .meta b{display:block;font:700 26px/1.2 var(--hd);color:var(--ink)}
 .hero .pic{position:relative;overflow:hidden;background:#cdb894}
-.hero .pic picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 55%}
-.pricetag{position:absolute;left:28px;bottom:28px;background:var(--paper);border-radius:18px;padding:14px 20px 14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 18px 40px #2119152e}
-.pricetag img{position:static;width:54px;height:54px;border-radius:12px;object-fit:cover}
-.pricetag small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
-.pricetag b{font:700 22px var(--hd);color:var(--red)}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;position:relative;margin:0;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#e7dcc6}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 55%}
+.slide.prod-slide img{object-position:center 40%}
+.slide figcaption{position:absolute;left:24px;right:24px;bottom:84px;display:flex;align-items:center;gap:14px;background:#fffaf1f2;border-radius:18px;padding:12px 12px 12px 18px;box-shadow:0 18px 40px #21191533;max-width:420px}
+.slide figcaption span{flex:1;line-height:1.3}
+.slide figcaption small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 13px var(--hd);color:var(--muted)}
+.slide figcaption b{font:700 19px var(--hd)}
+.slide figcaption em{font:700 22px var(--hd);font-style:normal;color:var(--red);white-space:nowrap}
+.slide figcaption .go{display:inline-flex;align-items:center;text-decoration:none;background:var(--red)!important}
+.slide figcaption button,.slide figcaption .go{min-height:44px;padding:6px 16px;border-radius:999px;background:var(--wa);color:#fff;font:600 15px var(--hd)}
+.sctl{position:absolute;left:24px;bottom:28px;display:flex;align-items:center;gap:12px;z-index:2}
+.hdots{display:flex;gap:6px;padding:10px 12px;border-radius:999px;background:#21191566;backdrop-filter:blur(6px)}
+.hdots button{width:8px;height:8px;padding:0;border-radius:4px;background:#ffffff8c;transition:width .3s,background .3s}
+.hdots button[aria-current=true]{width:26px;background:#fff}
+#play{width:44px;height:44px;border-radius:50%;background:#21191566;backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center}
+#play svg{width:18px;height:18px}
 
 /* promise strip */
 .promise{background:var(--indigo);color:#e9e4d8}
@@ -230,7 +243,7 @@ dialog .btn{width:100%}
  nav.open{display:flex}
  nav a{padding:14px 0;border-bottom:1px solid #dccdb180;font-size:18px;color:var(--ink)}
  .hero{grid-template-columns:1fr;min-height:0}
- .hero .pic{order:-1;aspect-ratio:4/3.4}
+ .hero .pic{aspect-ratio:4/3.2}
  .hero .copy{padding:36px 20px 48px}
  .areas .grid,.founder .grid{grid-template-columns:1fr;gap:32px}
  .opts{grid-template-columns:1fr}
@@ -242,16 +255,22 @@ dialog .btn{width:100%}
  .wrap{width:min(100% - 32px,1200px)}
  .bar{height:64px}
  .brand b{font-size:19px}
- .hero .pic{aspect-ratio:4/4.3}
- .hero .pic picture img{object-position:85% 60%}
- .hero .copy{padding:28px 16px 40px}
- .hero h1{font-size:clamp(38px,11vw,52px)}
- .hero .lede{font-size:17px;margin:16px 0 24px}
- .hero .acts .btn{flex:1 1 100%}
- .hero .meta{gap:14px;justify-content:space-between}
- .hero .meta b{font-size:22px}
- .pricetag{left:12px;bottom:12px;padding:10px 14px 10px 10px;border-radius:14px}
- .pricetag img{width:42px;height:42px}
+ .hero .pic{aspect-ratio:1/1.08;margin:0 12px;border-radius:24px}
+ .slide img{object-position:85% 60%}
+ .slide figcaption{left:10px;right:10px;bottom:62px;padding:8px 8px 8px 14px;gap:10px;border-radius:16px}
+ .slide figcaption b{font-size:17px}.slide figcaption em{font-size:19px}
+ .slide figcaption .go{display:inline-flex;align-items:center;text-decoration:none;background:var(--red)!important}
+.slide figcaption button,.slide figcaption .go{padding:6px 14px;font-size:14px}
+ .sctl{left:10px;right:10px;bottom:12px;justify-content:space-between}
+ .hero .copy{padding:22px 16px 20px}
+ .hero .eyebrow{margin-bottom:8px;font-size:14px}
+ .hero h1{font-size:clamp(34px,9.6vw,44px);line-height:1.2}
+ .hero h1 br{display:none}.hero h1 em{display:block}
+ .hero .lede{font-size:16px;line-height:1.65;margin:10px 0 18px}
+ .hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .hero .acts .btn{min-height:50px;padding:8px 10px;font-size:15px}
+ .hero .meta{display:none}
+ .ikat{margin-top:22px}
  .promise .wrap{grid-template-columns:1fr 1fr}
  .promise div{padding:18px 10px;flex-direction:column;gap:6px;font-size:13px}
  .promise b{font-size:15px}
@@ -261,7 +280,16 @@ dialog .btn{width:100%}
  .prod{flex:0 0 78%;scroll-snap-align:center}
  .prod[hidden]{display:none}
  .dots{display:flex!important}
- .opt{padding:22px;gap:4px 16px}
+ .opt{padding:20px;gap:2px 14px;border-radius:20px}
+ .opt .num{font-size:52px}
+ .opt .num small{font-size:12px}
+ .opt h3{font-size:19px}
+ .opt p{font-size:14px}
+ .opt .tags span{font-size:13px}
+ .head h2{font-size:clamp(28px,8vw,36px)}
+ .lede{font-size:16px}
+ .founder .ph{border-radius:20px}
+ .promise div{padding:16px 10px}
  .fit .cta{padding:18px}
  .fit .cta .btn{width:100%}
  .steps{grid-template-columns:1fr;gap:26px}
@@ -320,12 +348,12 @@ dialog .btn{width:100%}
     <span><b>11</b>మండలాలకు డెలివరీ</span>
    </div>
   </div>
-  <div class="pic">
-   <picture>
-    <source media="(max-width:640px)" srcset="images/hero-mobile.webp">
-    <img src="images/hero-1600.webp" srcset="images/hero-900.webp 900w, images/hero-1600.webp 1600w" sizes="(max-width:920px) 100vw, 55vw" width="1600" height="667" fetchpriority="high" alt="మేడపై T-Angle స్టాండ్ తాడుపై ఆరుతున్న చీర, బట్టలు; వెనుక పెంకుటిల్లు, కొబ్బరి చెట్లు">
-   </picture>
-   <div class="pricetag"><img src="images/t-angle-320.webp" alt="" width="54" height="54"><span><small>T-Angle మోడల్</small><b>₹1,999</b></span></div>
+  <div class="pic" id="slider" role="region" aria-roledescription="carousel" aria-label="మా స్టాండ్లు">
+   <div class="track" id="track" tabindex="0">
+    <figure class="slide"><picture><source media="(max-width:640px)" srcset="images/hero-mobile.webp"><img src="images/hero-1600.webp" srcset="images/hero-900.webp 900w, images/hero-1600.webp 1600w" sizes="(max-width:920px) 100vw, 55vw" width="1600" height="667" fetchpriority="high" alt="మేడపై T-Angle స్టాండ్ తాడుపై ఆరుతున్న చీర, బట్టలు; వెనుక పెంకుటిల్లు, కొబ్బరి చెట్లు"></picture>
+     <figcaption><span><small>4 మోడల్స్ · మేడపైకి, ఇంట్లోకి</small><b>₹999 నుంచి</b></span><a class="go" href="#models">చూడండి</a></figcaption></figure>
+   </div>
+   <div class="sctl"><div class="hdots" id="hdots"></div><button id="play" aria-label="స్లైడ్‌షో ఆపండి"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div>
   </div>
  </div>
  <div class="ikat" aria-hidden="true"></div>
@@ -562,6 +590,25 @@ function updDots(){const cards=$$(".prod");const mid=rail.scrollLeft+rail.client
 rail.addEventListener("scroll",()=>requestAnimationFrame(updDots),{passive:true});
 dots.forEach((d,i)=>d.onclick=()=>$$(".prod")[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"}));
 rail.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const n=Math.max(0,Math.min(items.length-1,current+(e.key==="ArrowRight"?1:-1)));$$(".prod")[n].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})});
+
+// hero slider
+const track=$("#track"),hd=$("#hdots"),play=$("#play"),icon=$("#playIcon");
+track.insertAdjacentHTML("beforeend",items.map((it,i)=>`<figure class="slide prod-slide"><img src="images/${it.img}.webp" width="627" height="627" loading="lazy" alt="${it.en} బట్టలు ఆరేసే స్టాండ్">
+ <figcaption><span><small>${it.chip}</small><b>${it.n}</b></span><em>₹${it.p}</em><button data-order="${i}" aria-label="${it.en} అడగండి">అడగండి</button></figcaption></figure>`).join(""));
+const slides=$$(".slide");
+hd.innerHTML=slides.map((_,i)=>`<button aria-label="స్లైడ్ ${i+1}" aria-current="${!i}"></button>`).join("");
+const hdb=$$("#hdots button");let si=0,paused=matchMedia("(prefers-reduced-motion: reduce)").matches,timer,visible=true,hold=0;
+const go=i=>{si=(i+slides.length)%slides.length;track.scrollTo({left:si*track.clientWidth,behavior:"smooth"})};
+const setIcon=()=>{icon.setAttribute("d",paused?"M8 5v14l11-7z":"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z");play.setAttribute("aria-label",paused?"స్లైడ్‌షో ప్లే చేయండి":"స్లైడ్‌షో ఆపండి")};
+const tick=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!paused&&visible&&!document.hidden&&!box.open&&Date.now()>hold)go(si+1);tick()},5000)};
+track.addEventListener("scroll",()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==si||1){si=i;hdb.forEach((b,k)=>b.setAttribute("aria-current",k===i))}},{passive:true});
+["pointerdown","touchstart","wheel"].forEach(ev=>track.addEventListener(ev,()=>{hold=Date.now()+8000},{passive:true}));
+hdb.forEach((b,i)=>b.onclick=()=>{hold=Date.now()+8000;go(i)});
+track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();hold=Date.now()+8000;go(si+(e.key==="ArrowRight"?1:-1))}});
+play.onclick=()=>{paused=!paused;setIcon()};
+const io=new IntersectionObserver(([e])=>visible=e.isIntersecting,{threshold:.4});io.observe(track);
+addEventListener("resize",()=>track.scrollTo({left:si*track.clientWidth}));
+setIcon();tick();
 
 // menu
 const nav=$("#nav"),menu=$("#menu");
