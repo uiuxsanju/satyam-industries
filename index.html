@@ -588,8 +588,9 @@ function updDots(){const cards=$$(".prod");const mid=rail.scrollLeft+rail.client
  cards.forEach((c,i)=>{if(c.hidden)return;const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
  dots.forEach((d,i)=>{d.setAttribute("aria-current",i===best);d.style.display=cards[i].hidden?"none":""});current=best}
 rail.addEventListener("scroll",()=>requestAnimationFrame(updDots),{passive:true});
-dots.forEach((d,i)=>d.onclick=()=>$$(".prod")[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"}));
-rail.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const n=Math.max(0,Math.min(items.length-1,current+(e.key==="ArrowRight"?1:-1)));$$(".prod")[n].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})});
+const toCard=i=>{const c=$$(".prod")[i];rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:"smooth"})};
+dots.forEach((d,i)=>d.onclick=()=>toCard(i));
+rail.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const n=Math.max(0,Math.min(items.length-1,current+(e.key==="ArrowRight"?1:-1)));toCard(n)});
 
 // hero slider
 const track=$("#track"),hd=$("#hdots"),play=$("#play"),icon=$("#playIcon");
@@ -607,7 +608,7 @@ hdb.forEach((b,i)=>b.onclick=()=>{hold=Date.now()+8000;go(i)});
 track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();hold=Date.now()+8000;go(si+(e.key==="ArrowRight"?1:-1))}});
 play.onclick=()=>{paused=!paused;setIcon()};
 const io=new IntersectionObserver(([e])=>visible=e.isIntersecting,{threshold:.4});io.observe(track);
-addEventListener("resize",()=>track.scrollTo({left:si*track.clientWidth}));
+let lastW=innerWidth;addEventListener("resize",()=>{if(innerWidth===lastW)return;lastW=innerWidth;track.scrollTo({left:si*track.clientWidth})});
 setIcon();tick();
 
 // menu
