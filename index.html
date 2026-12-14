@@ -76,6 +76,7 @@ header{position:sticky;top:0;z-index:30;background:#f6efe3e8;backdrop-filter:sat
 .brand small{display:block;font:500 11px/1.3 var(--hd);letter-spacing:.14em;color:var(--muted)}
 nav{display:flex;gap:26px;font:500 16px var(--hd)}
 nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav a small{display:none}
 nav a:hover{color:var(--red)}
 header .btn{min-height:44px;padding:8px 18px;font-size:15px}
 #menu{display:none;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--rule)}
@@ -96,12 +97,12 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
 .hero .meta b{display:block;font:700 26px/1.2 var(--hd);color:var(--ink)}
 .hero .pic{position:relative;overflow:hidden;background:#cdb894}
-.track{position:absolute;inset:0;display:flex;transition:transform .9s cubic-bezier(.65,0,.35,1);touch-action:pan-y;will-change:transform;cursor:grab}
+.track{position:absolute;inset:0;display:flex;transition:transform .65s cubic-bezier(.65,0,.35,1);touch-action:pan-y;will-change:transform;cursor:grab}
 .track.drag{transition:none;cursor:grabbing}
 .slide{flex:0 0 100%;position:relative;margin:0;overflow:hidden;background:#e7dcc6}
-.slide img{transition:transform 6s ease-out;-webkit-user-drag:none;user-select:none}
+.slide img{transition:transform 3.5s ease-out;-webkit-user-drag:none;user-select:none}
 .slide.on img{transform:scale(1.07)}
-.slide figcaption{transition:opacity .5s .35s,transform .5s .35s;opacity:0;transform:translateY(12px)}
+.slide figcaption{transition:opacity .4s .25s,transform .4s .25s;opacity:0;transform:translateY(12px)}
 .slide.on figcaption{opacity:1;transform:none}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 55%}
 .slide.prod-slide img{object-position:center 40%}
@@ -119,9 +120,6 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px}
 @keyframes fill{to{width:100%}}
 .hdots button[aria-current=true]{width:30px}
 .hdots button[aria-current=true]::after{animation:fill var(--dur,4s) linear forwards}
-.paused .hdots button[aria-current=true]::after{animation:none;width:100%}
-#play{width:44px;height:44px;border-radius:50%;background:#21191566;backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center}
-#play svg{width:18px;height:18px}
 
 /* promise strip */
 .promise{background:var(--indigo);color:#e9e4d8}
@@ -179,6 +177,7 @@ section{padding:96px 0}
 .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red);font:700 22px var(--hd);margin-bottom:20px;position:relative;z-index:1}
 .steps li:not(:last-child)::after{content:"";position:absolute;top:27px;left:54px;right:0;border-top:1.5px dashed var(--rule)}
 .steps h3{margin-bottom:6px}
+.steps h3 small{display:block;font:500 14px var(--hd);color:var(--red);margin-top:2px}
 .steps p{color:var(--muted);font-size:16px;margin:0}
 
 /* areas */
@@ -249,7 +248,8 @@ dialog .btn{width:100%}
  header .btn{display:none}
  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px 20px 18px;background:var(--ivory);border-bottom:1px solid var(--rule);box-shadow:0 20px 30px #2119151a}
  nav.open{display:flex}
- nav a{padding:14px 0;border-bottom:1px solid #dccdb180;font-size:18px;color:var(--ink)}
+ nav a{padding:12px 0;border-bottom:1px solid #dccdb180;font-size:18px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+ nav a small{display:inline;font-size:15px;color:var(--muted)}
  .hero{grid-template-columns:1fr;min-height:0}
  .hero .pic{aspect-ratio:4/3.2}
  .hero .copy{padding:36px 20px 48px}
@@ -329,11 +329,11 @@ dialog .btn{width:100%}
    <span><b>సత్యం ఇండస్ట్రీస్</b><small>SATYAM INDUSTRIES</small></span>
   </a>
   <nav id="nav" aria-label="ప్రధాన మెనూ">
-   <a href="#models">మోడల్స్</a>
-   <a href="#fitting">ఫిట్టింగ్</a>
-   <a href="#how">ఆర్డర్ ఎలా</a>
-   <a href="#areas">డెలివరీ</a>
-   <a href="#founder">మా గురించి</a>
+   <a href="#models">Models<small>మోడల్స్</small></a>
+   <a href="#fitting">Fitting<small>ఫిట్టింగ్</small></a>
+   <a href="#how">How to Order<small>ఆర్డర్ ఎలా</small></a>
+   <a href="#areas">Delivery<small>డెలివరీ</small></a>
+   <a href="#founder">About<small>మా గురించి</small></a>
   </nav>
   <a class="btn wa" href="https://wa.me/919063269790" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp</a>
   <button id="menu" aria-label="మెనూ" aria-expanded="false" aria-controls="nav"><span></span></button>
@@ -343,35 +343,35 @@ dialog .btn{width:100%}
 <main id="top">
  <div class="hero">
   <div class="copy">
-   <div class="eyebrow">మేడపైకి · ఇంట్లోకి</div>
+   <div class="eyebrow">Clothes Drying Stands · మేడపైకి, ఇంట్లోకి</div>
    <h1>బట్టలు ఆరేయడం<br><em>ఇక సులభం.</em></h1>
    <p class="lede">గట్టి ఇనుప స్టాండ్లు, మీ ఊరికే తెచ్చి, మీ పిట్టగోడకు సరిపడేలా మేమే బిగిస్తాం. రవాణాతో కలిపి మొత్తం ధర ముందే చెబుతాం.</p>
    <div class="acts">
-    <a class="btn" href="#models">మోడల్స్ చూడండి</a>
-    <button class="btn line" data-order="0">WhatsAppలో అడగండి</button>
+    <a class="btn" href="#models">Models చూడండి</a>
+    <button class="btn line" data-order="0">WhatsApp Order</button>
    </div>
    <div class="meta">
-    <span><b>₹999</b>నుంచి ధరలు</span>
-    <span><b>4</b>మోడల్స్</span>
-    <span><b>11</b>మండలాలకు డెలివరీ</span>
+    <span><b>₹999</b>Starting price</span>
+    <span><b>4</b>Models</span>
+    <span><b>11</b>మండలాలకు Delivery</span>
    </div>
   </div>
   <div class="pic" id="slider" role="region" aria-roledescription="carousel" aria-label="మా స్టాండ్లు">
    <div class="track" id="track" tabindex="0">
     <figure class="slide"><picture><source media="(max-width:640px)" srcset="images/hero-mobile.webp"><img src="images/hero-1600.webp" srcset="images/hero-900.webp 900w, images/hero-1600.webp 1600w" sizes="(max-width:920px) 100vw, 55vw" width="1600" height="667" fetchpriority="high" alt="మేడపై T-Angle స్టాండ్ తాడుపై ఆరుతున్న చీర, బట్టలు; వెనుక పెంకుటిల్లు, కొబ్బరి చెట్లు"></picture>
-     <figcaption><span><small>4 మోడల్స్ · మేడపైకి, ఇంట్లోకి</small><b>₹999 నుంచి</b></span><a class="go" href="#models">చూడండి</a></figcaption></figure>
+     <figcaption><span><small>4 Models · Terrace &amp; Indoor</small><b>₹999 నుంచి</b></span><a class="go" href="#models">View</a></figcaption></figure>
    </div>
-   <div class="sctl"><div class="hdots" id="hdots"></div><button id="play" aria-label="స్లైడ్‌షో ఆపండి"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div>
+   <div class="sctl"><div class="hdots" id="hdots"></div></div>
   </div>
  </div>
  <div class="ikat" aria-hidden="true"></div>
 
  <div class="promise">
   <div class="wrap">
-   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6q0 5-8 9-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>గట్టి ఇనుము</b>ఎండకు, వానకు తట్టుకుంటుంది</span></div>
-   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg><span><b>మేమే బిగిస్తాం</b>నట్, బోల్ట్‌తో గట్టి ఫిట్టింగ్</span></div>
-   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 17V5h12v12H8m6-9h4l4 5v4h-2m-6 0h2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>ఇంటికే డెలివరీ</b>విజయనగరం, పార్వతీపురం జిల్లాలు</span></div>
-   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/><path d="M12 8v4l3 2"/></svg><span><b>తీసి మళ్లీ వాడొచ్చు</b>ఇల్లు మారినా స్టాండ్ మీతోనే</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6q0 5-8 9-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>గట్టి ఇనుము</b>Strong iron, weatherproof</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg><span><b>మేమే బిగిస్తాం</b>Fitting by our team</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 17V5h12v12H8m6-9h4l4 5v4h-2m-6 0h2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>ఇంటికే డెలివరీ</b>Home delivery, Vizianagaram dist.</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/><path d="M12 8v4l3 2"/></svg><span><b>తీసి మళ్లీ వాడొచ్చు</b>Remove &amp; refit anytime</span></div>
   </div>
  </div>
 
@@ -379,7 +379,7 @@ dialog .btn{width:100%}
   <div class="wrap">
    <div class="head">
     <div>
-     <div class="eyebrow">మా మోడల్స్</div>
+     <div class="eyebrow">Our Models · మా మోడల్స్</div>
      <h2>మీ ఇంటికి ఏది సరిపోతుంది?</h2>
      <p class="lede">పెద్ద మేడకు T-Angle, గోడ పక్కన L-Angle, తక్కువ ఖర్చుకు Budget, ఇంట్లోకి Foldable.</p>
     </div>
@@ -399,7 +399,7 @@ dialog .btn{width:100%}
   <div class="wrap">
    <div class="head">
     <div>
-     <div class="eyebrow">ఫిట్టింగ్</div>
+     <div class="eyebrow">Wall Fitting · ఫిట్టింగ్</div>
      <h2>మీ పిట్టగోడ మందం ఎంత?</h2>
      <p class="lede">T-Angle, L-Angle స్టాండ్లను పిట్టగోడకు నట్, బోల్ట్‌తో బిగిస్తాం. గోడ మందాన్ని బట్టి బోల్ట్ మారుతుంది.</p>
     </div>
@@ -415,11 +415,11 @@ dialog .btn{width:100%}
 
  <section id="how">
   <div class="wrap">
-   <div class="head"><div><div class="eyebrow">ఆర్డర్ ఎలా</div><h2>మూడు సులభమైన అడుగులు</h2></div></div>
+   <div class="head"><div><div class="eyebrow">How to Order · ఆర్డర్ ఎలా</div><h2>3 సులభమైన Steps</h2></div></div>
    <ol class="steps">
-    <li><h3>మోడల్ ఎంచుకోండి</h3><p>పేరు, ఫోన్, ఊరు ఇవ్వండి. WhatsApp మెసేజ్ దానంతటదే తయారవుతుంది.</p></li>
-    <li><h3>మొత్తం ధర తెలుసుకోండి</h3><p>రవాణాతో కలిపి మొత్తం ధర చెబుతాం. నచ్చితేనే ఆర్డర్ ఖరారు.</p></li>
-    <li><h3>తెచ్చి బిగిస్తాం</h3><p>స్టాండ్ మీ ఇంటికి తెచ్చి, మీ గోడకు సరిపడే బోల్ట్‌తో బిగిస్తాం.</p></li>
+    <li><h3>మోడల్ ఎంచుకోండి <small>Choose model</small></h3><p>పేరు, ఫోన్, ఊరు ఇవ్వండి. WhatsApp మెసేజ్ దానంతటదే తయారవుతుంది.</p></li>
+    <li><h3>మొత్తం ధర తెలుసుకోండి <small>Get total price</small></h3><p>రవాణాతో కలిపి మొత్తం ధర చెబుతాం. నచ్చితేనే ఆర్డర్ ఖరారు.</p></li>
+    <li><h3>తెచ్చి బిగిస్తాం <small>Delivery &amp; fitting</small></h3><p>స్టాండ్ మీ ఇంటికి తెచ్చి, మీ గోడకు సరిపడే బోల్ట్‌తో బిగిస్తాం.</p></li>
    </ol>
   </div>
  </section>
@@ -427,7 +427,7 @@ dialog .btn{width:100%}
  <section class="areas" id="areas">
   <div class="wrap grid">
    <div>
-    <div class="eyebrow">డెలివరీ</div>
+    <div class="eyebrow">Delivery Areas · డెలివరీ</div>
     <h2>మీ ఊరికి తెస్తాం</h2>
     <p class="lede">ఈ 11 మండలాలకు ఎక్కువగా డెలివరీ చేస్తాం. మీ ఊరు లేకపోయినా అడగండి. మీ మండలం నొక్కితే ఆర్డర్ ఫారం తెరుచుకుంటుంది.</p>
    </div>
@@ -439,7 +439,7 @@ dialog .btn{width:100%}
   <div class="wrap grid">
    <div class="ph"><img src="images/founder.webp" width="900" height="506" loading="lazy" alt="సత్యం ఇండస్ట్రీస్ వ్యవస్థాపకులు రాపర్తి నాగరాజు గారు"></div>
    <div>
-    <div class="eyebrow">మా గురించి</div>
+    <div class="eyebrow">About Us · మా గురించి</div>
     <blockquote>మేడపై బట్టలు ఆరేసే స్టాండ్ల నుంచి ఇంట్లో మడిచి పెట్టుకునే స్టాండ్ల వరకు, నాలుగు మోడల్స్ తయారు చేసి మీ ఊరికే తెచ్చి బిగిస్తాం.</blockquote>
     <div class="who"><b>రాపర్తి నాగరాజు</b><span>వ్యవస్థాపకులు &amp; మేనేజింగ్ డైరెక్టర్, సత్యం ఇండస్ట్రీస్</span></div>
    </div>
@@ -452,8 +452,8 @@ dialog .btn{width:100%}
    <h2>మీ స్టాండ్ ఈ రోజే బుక్ చేసుకోండి</h2>
    <p>ధర, డెలివరీ, ఫిట్టింగ్ గురించి ఏ ప్రశ్న అయినా నేరుగా అడగండి. ఫోన్ / WhatsApp: +91 90632 69790</p>
    <div class="acts">
-    <button class="btn wa" data-order="0">WhatsAppలో ఆర్డర్</button>
-    <a class="btn line" href="tel:+919063269790">కాల్ చేయండి</a>
+    <button class="btn wa" data-order="0">WhatsApp Order</button>
+    <a class="btn line" href="tel:+919063269790">Call Now · కాల్ చేయండి</a>
    </div>
   </div>
  </section>
@@ -462,19 +462,19 @@ dialog .btn{width:100%}
 <footer>
  <div class="wrap grid">
   <div>
-   <h3>సత్యం ఇండస్ట్రీస్</h3>
+   <h3>Contact · సంప్రదించండి</h3>
    <ul id="contactList">
     <li>ఫోన్ / WhatsApp: <a href="tel:+919063269790">+91 90632 69790</a></li>
     <li>డెలివరీ: విజయనగరం, బొబ్బిలి, సాలూరు, పార్వతీపురం, గజపతినగరం మరియు చుట్టుపక్కల</li>
    </ul>
   </div>
   <div>
-   <h3>ధరలు</h3>
+   <h3>Prices · ధరలు</h3>
    <ul class="pl" id="pl"></ul>
   </div>
   <div>
-   <h3>పేజీలు</h3>
-   <ul><li><a href="#models">మోడల్స్</a></li><li><a href="#fitting">ఫిట్టింగ్</a></li><li><a href="#how">ఆర్డర్ ఎలా</a></li><li><a href="#areas">డెలివరీ</a></li><li><a href="#founder">మా గురించి</a></li></ul>
+   <h3>Links</h3>
+   <ul><li><a href="#models">Models · మోడల్స్</a></li><li><a href="#fitting">Fitting · ఫిట్టింగ్</a></li><li><a href="#how">How to Order · ఆర్డర్ ఎలా</a></li><li><a href="#areas">Delivery · డెలివరీ</a></li><li><a href="#founder">About · మా గురించి</a></li></ul>
   </div>
  </div>
  <div class="wrap bottom">© సత్యం ఇండస్ట్రీస్ · Satyam Industries · Clothes drying stands, Vizianagaram, Andhra Pradesh</div>
@@ -482,20 +482,20 @@ dialog .btn{width:100%}
 
 <div class="dock">
  <a class="btn call" href="tel:+919063269790" aria-label="కాల్ చేయండి"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
- <button class="btn wa" data-order="current">WhatsAppలో ఆర్డర్ చేయండి</button>
+ <button class="btn wa" data-order="current">WhatsAppలో Order చేయండి</button>
 </div>
 
 <dialog id="box" aria-labelledby="boxTitle">
  <form id="request" novalidate>
-  <div class="dtop"><h3 id="boxTitle">ఆర్డర్ వివరాలు</h3><button type="button" class="x" aria-label="మూసివేయండి" data-close>×</button></div>
+  <div class="dtop"><h3 id="boxTitle">Order వివరాలు</h3><button type="button" class="x" aria-label="మూసివేయండి" data-close>×</button></div>
   <div class="pick"><img id="pickImg" src="images/t-angle-320.webp" alt="" width="64" height="64"><select id="model" aria-label="మోడల్"></select><b id="amount"></b></div>
-  <label>మీ పేరు<input id="customer" required autocomplete="name"></label>
-  <label>మొబైల్ నంబర్<input id="mobile" required type="tel" inputmode="numeric" autocomplete="tel" pattern="(\+91[ -]?)?[6-9][0-9]{9}" placeholder="10 అంకెల నంబర్"></label>
-  <label>ఊరు, మండలం, పిన్ కోడ్<input id="place" required list="mandals" placeholder="ఉదా: Bobbili Mandal, 535558"></label>
+  <label>మీ పేరు · Name<input id="customer" required autocomplete="name"></label>
+  <label>మొబైల్ నంబర్ · Mobile<input id="mobile" required type="tel" inputmode="numeric" autocomplete="tel" pattern="(\+91[ -]?)?[6-9][0-9]{9}" placeholder="10 అంకెల నంబర్"></label>
+  <label>ఊరు, మండలం, PIN Code<input id="place" required list="mandals" placeholder="ఉదా: Bobbili Mandal, 535558"></label>
   <datalist id="mandals"></datalist>
   <p class="hint">రవాణా ఖర్చు అదనం. బటన్ నొక్కితే WhatsApp తెరుచుకుంటుంది, అక్కడ Send నొక్కండి.</p>
   <p id="err" role="alert"></p>
-  <button class="btn wa" type="submit">WhatsApp తెరవండి</button>
+  <button class="btn wa" type="submit">Send on WhatsApp</button>
  </form>
 </dialog>
 
@@ -526,7 +526,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 $("#rail").innerHTML=items.map((it,i)=>`<article class="prod" data-k="${it.k}">
  <div class="ph"><img src="images/${it.img}-320.webp" srcset="images/${it.img}-320.webp 320w, images/${it.img}.webp 627w" sizes="(max-width:640px) 78vw, (max-width:1080px) 45vw, 25vw" width="627" height="627" loading="lazy" alt="${it.en} బట్టలు ఆరేసే స్టాండ్"><span class="chip${it.best?" best":""}">${it.chip}</span></div>
  <div class="txt"><div class="row"><h3>${it.n}</h3><span class="price">₹${it.p}</span></div><div class="en">${it.en}</div>
- <p>${it.d}</p><button class="btn" data-order="${i}">ఈ మోడల్ అడగండి</button></div></article>`).join("");
+ <p>${it.d}</p><button class="btn" data-order="${i}">Order చేయండి</button></div></article>`).join("");
 $("#dots").innerHTML=items.map((it,i)=>`<button aria-label="${it.en}" aria-current="${!i}"></button>`).join("");
 $("#pl").innerHTML=items.map(it=>`<li><span>${it.en}</span><b>₹${it.p}</b></li>`).join("");
 
@@ -601,19 +601,18 @@ dots.forEach((d,i)=>d.onclick=()=>toCard(i));
 rail.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const n=Math.max(0,Math.min(items.length-1,current+(e.key==="ArrowRight"?1:-1)));toCard(n)});
 
 // hero slider
-const track=$("#track"),hd=$("#hdots"),play=$("#play"),icon=$("#playIcon");
+const track=$("#track"),hd=$("#hdots");
 track.insertAdjacentHTML("beforeend",items.map((it,i)=>`<figure class="slide prod-slide"><img src="images/${it.img}.webp" width="627" height="627" loading="lazy" alt="${it.en} బట్టలు ఆరేసే స్టాండ్">
- <figcaption><span><small>${it.chip}</small><b>${it.n}</b></span><em>₹${it.p}</em><button data-order="${i}" aria-label="${it.en} అడగండి">అడగండి</button></figcaption></figure>`).join(""));
+ <figcaption><span><small>${it.chip}</small><b>${it.n}</b></span><em>₹${it.p}</em><button data-order="${i}" aria-label="${it.en} Order">Order</button></figcaption></figure>`).join(""));
 const slides=$$(".slide");
 hd.innerHTML=slides.map((_,i)=>`<button aria-label="స్లైడ్ ${i+1}" aria-current="${!i}"></button>`).join("");
-const hdb=$$("#hdots button"),slider=$("#slider"),DUR=4000;
-let si=0,paused=false,timer,visible=true,dx=0,x0=null,moved=false;
+const hdb=$$("#hdots button"),slider=$("#slider"),DUR=2500;
+let si=0,timer,visible=true,dx=0,x0=null,moved=false;
 const go=i=>{si=(i+slides.length)%slides.length;track.style.transform=`translateX(${-si*100}%)`;
  slides.forEach((sl,k)=>sl.classList.toggle("on",k===si));
  hdb.forEach((d,k)=>{d.setAttribute("aria-current",k===si);if(k===si){d.style.animation="none";void d.offsetWidth;d.style.animation=""}});
  tick()};
-const setIcon=()=>{icon.setAttribute("d",paused?"M8 5v14l11-7z":"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z");play.setAttribute("aria-label",paused?"స్లైడ్‌షో ప్లే చేయండి":"స్లైడ్‌షో ఆపండి");slider.classList.toggle("paused",paused)};
-function tick(){clearTimeout(timer);timer=setTimeout(()=>{if(!paused&&visible&&!document.hidden&&!box.open&&x0===null)go(si+1);else tick()},DUR)}
+function tick(){clearTimeout(timer);timer=setTimeout(()=>{if(visible&&!document.hidden&&!box.open&&x0===null)go(si+1);else tick()},DUR)}
 slider.style.setProperty("--dur",DUR+"ms");
 // swipe / drag (moves only the slider, never the page)
 track.addEventListener("pointerdown",e=>{if(e.button)return;x0=e.clientX;dx=0;moved=false});
@@ -623,11 +622,10 @@ addEventListener("pointerup",end);addEventListener("pointercancel",end);
 track.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 hdb.forEach((b,i)=>b.onclick=()=>go(i));
 track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(si+(e.key==="ArrowRight"?1:-1))}});
-play.onclick=()=>{paused=!paused;setIcon();if(!paused)go(si+1)};
 new IntersectionObserver(([e])=>visible=e.isIntersecting,{threshold:.15}).observe(slider);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
 box.addEventListener("close",tick);
-setIcon();go(0);
+go(0);
 
 // phone: model cards also slide by themselves until the visitor touches them
 const mq=matchMedia("(max-width:640px)");let rTimer,rTouched=false,rVisible=false;
@@ -636,7 +634,7 @@ new IntersectionObserver(([e])=>rVisible=e.isIntersecting,{threshold:.2}).observ
 rTimer=setInterval(()=>{if(!mq.matches||rTouched||!rVisible||document.hidden||box.open)return;
  const cards=$$(".prod").filter(c=>!c.hidden),at=rail.scrollLeft+rail.clientWidth/2;
  const next=cards.find(c=>c.offsetLeft+c.offsetWidth/2>at+20)||cards[0];
- rail.scrollTo({left:next.offsetLeft-(rail.clientWidth-next.offsetWidth)/2,behavior:"smooth"})},3500);
+ rail.scrollTo({left:next.offsetLeft-(rail.clientWidth-next.offsetWidth)/2,behavior:"smooth"}) },2500);
 
 // menu
 const nav=$("#nav"),menu=$("#menu");
