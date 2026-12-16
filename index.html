@@ -128,7 +128,6 @@ header .btn{min-height:44px;padding:8px 18px;font-size:15px}
 p.en{font-size:15px;line-height:1.6;color:var(--muted);margin:8px 0 0;max-width:38em}
 .fit p.en{color:#a9adbd}
 .hero p.lead-en{margin:-14px 0 26px}
-.quote-en{margin:-10px 0 20px!important;font-size:16px!important}
 /* promise strip */
 .promise{background:var(--indigo);color:#e9e4d8}
 .promise .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -199,10 +198,15 @@ section{padding:96px 0}
 .chips .other{background:transparent;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
 
 /* founder */
-.founder .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.founder .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.founder .ph{position:sticky;top:96px}
+.story h2{margin-bottom:0}.story .h2en{margin-bottom:22px}
+.story>p:not(.en):not(.h2en){margin:18px 0 0}
+.story p.en{margin-top:6px}
 .founder .ph{border-radius:28px;overflow:hidden;position:relative}
 .founder .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:inherit}
-.founder blockquote{margin:0 0 22px;font:500 clamp(22px,2.4vw,28px)/1.55 var(--hd);color:var(--ink)}
+.founder blockquote{margin:28px 0 18px;padding:4px 0 4px 20px;border-left:3px solid var(--red);font:600 clamp(19px,1.9vw,23px)/1.6 var(--hd);color:var(--ink)}
+.founder blockquote span{display:block;margin-top:8px;font:500 15px/1.55 var(--hd);color:var(--muted)}
 .founder .who b{display:block;font:700 20px var(--hd)}
 .founder .who span{color:var(--muted);font-size:15px}
 
@@ -317,7 +321,8 @@ dialog .btn{width:100%}
  .steps li:not(:last-child)::after{top:54px;bottom:-26px;left:27px;right:auto;border-top:0;border-left:1.5px dashed var(--rule)}
  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .chips a{flex-direction:column;align-items:flex-start;gap:0;border-radius:16px;padding:10px 14px;line-height:1.4;text-align:left}
- .founder blockquote{font-size:20px}
+ .founder blockquote{font-size:18px}
+ .founder .ph{position:static}
  .final{padding:64px 0}
  .final .btn{flex:1 1 100%}
  footer .grid{grid-template-columns:1fr;gap:28px}
@@ -452,10 +457,17 @@ dialog .btn{width:100%}
 
  <section class="founder" id="founder">
   <div class="wrap grid">
-   <div class="ph"><img src="images/founder.webp" width="900" height="506" loading="lazy" alt="సత్యం ఇండస్ట్రీస్ వ్యవస్థాపకులు రాపర్తి నాగరాజు గారు"></div>
-   <div>
-    <div class="eyebrow">About Us · మా గురించి</div>
-    <blockquote>మేడపై బట్టలు ఆరేసే స్టాండ్ల నుంచి ఇంట్లో మడిచి పెట్టుకునే స్టాండ్ల వరకు, నాలుగు మోడల్స్ తయారు చేసి మీ ఊరికే తెచ్చి బిగిస్తాం.</blockquote><p class="en quote-en" lang="en">From terrace drying stands to foldable indoor stands, we make four models and fit them at your home.</p>
+   <div class="ph"><img src="images/founder.webp" width="900" height="506" loading="lazy" alt="Raparthi Nagaraju, founder of Satyam Industries"></div>
+   <div class="story">
+    <div class="eyebrow">Our Story · మా కథ</div>
+    <h2>పల్లె నుంచి వచ్చిన ఒక అబ్బాయి కల</h2><p class="h2en" lang="en">A village boy's dream</p>
+    <p>రాపర్తి నాగరాజు గారు ఒక సాధారణ పల్లెటూరి కుటుంబంలో పెరిగారు. ఊర్లో అమ్మలు, అక్కలు రోజూ మేడపై కర్రలు పాతి, తాళ్లు కట్టి బట్టలు ఆరేయడానికి పడే కష్టాన్ని చిన్నప్పటి నుంచి దగ్గరగా చూశారు. గాలికి తాడు తెగిపోవడం, వానకు కర్ర పడిపోవడం, ప్రతి ఇంట్లో ఇది మామూలే.</p>
+    <p class="en" lang="en">Raparthi Nagaraju grew up in an ordinary village family. Every day he watched mothers and sisters struggle with wooden poles and ropes to dry clothes on their terraces.</p>
+    <p>అప్పుడే ఆయనకు ఒక ప్రశ్న వచ్చింది: పల్లె ఇంటికి సరిపడే, గట్టిగా నిలబడే, అందుబాటు ధరలో దొరికే స్టాండ్ ఎందుకు ఉండకూడదు? ఆ ప్రశ్నే సత్యం ఇండస్ట్రీస్‌గా మారింది.</p>
+    <p class="en" lang="en">That raised a simple question: why not a strong, affordable stand made for village homes? That question became Satyam Industries.</p>
+    <p>ఈ రోజు సత్యం ఇండస్ట్రీస్ మేడపై T-Angle, L-Angle స్టాండ్ల నుంచి ఇంట్లో మడిచే స్టాండ్ వరకు నాలుగు మోడల్స్ తయారు చేస్తోంది. ప్రతి స్టాండ్‌ను మీ ఊరికే తెచ్చి, మీ పిట్టగోడకు సరిపడేలా మేమే బిగిస్తాం.</p>
+    <p class="en" lang="en">Today we make four models, from terrace stands to foldable indoor stands, and our own team delivers and fits every one at your home.</p>
+    <blockquote>“మా ఊరి ఇళ్ల కష్టం నాకు తెలుసు. అందుకే ప్రతి స్టాండ్‌ను నా సొంత ఇంటికి చేసినట్టే చేస్తాను.”<span lang="en">“I know the struggles of village homes. So I make every stand as if it were for my own home.”</span></blockquote>
     <div class="who"><b>Raparthi Nagaraju</b><span>Founder &amp; Managing Director, Satyam Industries</span></div>
    </div>
   </div>
