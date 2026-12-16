@@ -144,7 +144,15 @@ section{padding:96px 0}
 .seg{display:inline-flex;padding:5px;background:var(--sand);border-radius:999px}
 .seg button{min-height:42px;padding:6px 20px;border-radius:999px;font:600 15px var(--hd);color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px #21191514}
-.rail{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.rail{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:24px}
+.grp{min-width:0}
+.grp.solo{grid-column:1/-1}
+.ghead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0 4px 14px;margin-bottom:18px;border-bottom:1.5px solid var(--rule)}
+.ghead b{font:700 22px var(--hd)}
+.ghead span{font:500 14px var(--hd);color:var(--red)}
+.gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grp[data-k=in] .gcards{grid-template-columns:1fr}
+.grp.solo[data-k=in] .gcards{grid-template-columns:repeat(3,minmax(0,1fr))}
 .prod{display:flex;flex-direction:column;background:var(--paper);border-radius:24px;padding:10px 10px 22px;transition:transform .25s,box-shadow .25s}
 .prod:hover{transform:translateY(-4px);box-shadow:0 24px 48px #21191517}
 .prod .ph{position:relative;border-radius:16px;overflow:hidden;background:var(--sand)}
@@ -250,7 +258,8 @@ dialog .btn{width:100%}
 
 /* tablet */
 @media (max-width:1080px){
- .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rail{grid-template-columns:1fr}
+ .grp[data-k=in] .gcards{grid-template-columns:repeat(3,minmax(0,1fr))}
  .promise .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  .promise div:nth-child(3){border-left:0}
  .promise div:nth-child(n+3){border-top:1px solid #ffffff1f}
@@ -301,6 +310,9 @@ dialog .btn{width:100%}
  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:4px 16px 18px;scrollbar-width:none}
  .rail::-webkit-scrollbar{display:none}
  .prod{flex:0 0 78%;scroll-snap-align:center}
+ .grp,.gcards{display:contents}
+ .grp[hidden]{display:none}
+ .ghead{display:none}
  .prod[hidden]{display:none}
  .dots{display:flex!important}
  .opt{padding:20px;gap:2px 14px;border-radius:20px}
@@ -534,10 +546,12 @@ const walls=[
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-$("#rail").innerHTML=items.map((it,i)=>`<article class="prod" data-k="${it.k}">
+const card=(it,i)=>`<article class="prod" data-k="${it.k}">
  <div class="ph"><img src="images/${it.img}-320.webp" srcset="images/${it.img}-320.webp 320w, images/${it.img}.webp 627w" sizes="(max-width:640px) 78vw, (max-width:1080px) 45vw, 25vw" width="627" height="627" loading="lazy" alt="${it.en} బట్టలు ఆరేసే స్టాండ్"><span class="chip${it.best?" best":""}">${it.chip}</span></div>
  <div class="txt"><div class="row"><h3>${it.n}</h3><span class="price">₹${it.p}</span></div><div class="en">${it.en}</div>
- <p>${it.d}</p><a class="btn" data-wa="m:${i}">Order చేయండి</a></div></article>`).join("");
+ <p>${it.d}</p><a class="btn" data-wa="m:${i}">Order చేయండి</a></div></article>`;
+const grp=(k,t,e)=>`<div class="grp" data-k="${k}"><div class="ghead"><b>${t}</b><span>${e}</span></div><div class="gcards">${items.map((it,i)=>it.k===k?card(it,i):"").join("")}</div></div>`;
+$("#rail").innerHTML=grp("out","మేడపైకి స్టాండ్లు","Terrace stands · 3 models")+grp("in","ఇంట్లోకి","Indoor · 1 model");
 $("#dots").innerHTML=items.map((it,i)=>`<button aria-label="${it.en}" aria-current="${!i}"></button>`).join("");
 $("#pl").innerHTML=items.map(it=>`<li><span>${it.en}</span><b>₹${it.p}</b></li>`).join("");
 
@@ -585,6 +599,7 @@ const wireWA=()=>$$("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa);a.targe
 $$(".seg button").forEach(b=>b.onclick=()=>{
  $$(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
  $$(".prod").forEach(c=>c.hidden=b.dataset.f!=="all"&&c.dataset.k!==b.dataset.f);
+ $$(".grp").forEach(g=>{g.hidden=b.dataset.f!=="all"&&g.dataset.k!==b.dataset.f;g.classList.toggle("solo",b.dataset.f!=="all")});
  $("#rail").scrollTo({left:0});updDots();
 });
 
