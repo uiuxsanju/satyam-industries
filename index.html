@@ -142,7 +142,7 @@ section{padding:96px 0}
 
 /* products */
 .seg{display:inline-flex;padding:5px;background:var(--sand);border-radius:999px}
-.seg button{min-height:42px;padding:6px 20px;border-radius:999px;font:600 15px var(--hd);color:var(--muted)}
+.seg button{min-height:44px;padding:6px 20px;border-radius:999px;font:600 15px var(--hd);color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px #21191514}
 .rail{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:24px}
 .grp{min-width:0}
@@ -217,7 +217,8 @@ section{padding:96px 0}
 .founder .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
 .founder .ph{position:sticky;top:96px}
 .story h2{margin-bottom:0}.story .h2en{margin-bottom:22px}
-.story>p:not(.en):not(.h2en){margin:18px 0 0}
+.story>p:not(.en):not(.h2en),.story .more>p:not(.en){margin:18px 0 0}
+.readmore{display:none}
 .story p.en{margin-top:6px}
 .founder .ph{border-radius:28px;overflow:hidden;position:relative}
 .founder .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:inherit}
@@ -366,6 +367,23 @@ dialog .btn{width:100%}
 .dots{display:none;justify-content:center;gap:8px}
 .dots button{width:8px;height:8px;border-radius:50%;background:var(--rule);padding:0;transition:width .2s,background .2s}
 .dots button[aria-current=true]{width:24px;border-radius:4px;background:var(--red)}
+/* phone: tap targets, readable small text, full-bleed hero, short founder story */
+@media (max-width:640px){
+ .hero .pic{margin:0;border-radius:0}
+ .prod .chip{font-size:14px;padding:4px 12px}
+ .gal figcaption span,.chips a small,.opt .num small{font-size:14px}
+ footer ul{gap:0}
+ footer ul a{display:inline-flex;align-items:center;min-height:44px}
+ .hdots{gap:0;padding:10px 6px}
+ .hdots button,.dots button{height:44px;margin:-18px 0;padding:18px 6px;background-clip:content-box;border-radius:10px/22px}
+ .hdots button{width:20px}.hdots button[aria-current=true]{width:42px}
+ .hdots button::after{inset:18px auto 18px 6px;max-width:calc(100% - 12px);border-radius:4px}
+ .dots{gap:0;margin-top:4px}
+ .dots button{width:20px}.dots button[aria-current=true]{width:36px;border-radius:10px/22px}
+ .story .more:not(.open){display:none}
+ .readmore{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:20px;padding:10px 22px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red);font:600 16px var(--hd)}
+ .readmore[aria-expanded=false]+.more+.who{margin-top:24px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.slide.on img{transform:none}}
 </style>
 </head>
@@ -511,6 +529,8 @@ dialog .btn{width:100%}
     <h2 style="margin-bottom:6px">నా ఆలోచన నుంచి సత్యం ఇండస్ట్రీస్ వరకు</h2>
     <p>నేను రాపర్తి నాగరాజు. సత్యం ఇండస్ట్రీస్ స్థాపకుడిని.</p>
     <p>నా ప్రయాణం ఒక గ్రామీణ ప్రాంతంలో ప్రారంభమైంది. గ్రామీణ ప్రాంతంలో పుట్టి, పట్టణ వాతావరణంలో పెరిగిన నేను చిన్నప్పటి నుంచే కొత్త విషయాలు నేర్చుకోవడం, కొత్త ఆలోచనలను అన్వేషించడం, ప్రపంచంలో వస్తున్న మార్పులను తెలుసుకోవడం పట్ల ప్రత్యేక ఆసక్తిని కలిగి ఉన్నాను.</p>
+    <button class="readmore" type="button" aria-expanded="false" aria-controls="storyMore">ఇంకా చదవండి · Read more</button>
+    <div class="more" id="storyMore">
     <p>ముఖ్యంగా మార్కెట్లోకి వచ్చే కొత్త ఉత్పత్తులను పరిశీలించడం, వాటి పనితీరును అర్థం చేసుకోవడం, ప్రజలకు అవి ఎంతవరకు ఉపయోగపడతాయో తెలుసుకోవడం నాకు ఎప్పటినుంచో ఆసక్తికరమైన అంశాలు.</p>
     <p>ఈ ఆసక్తి క్రమంగా ఒక ఆలోచనగా మారింది.</p>
     <p class="q">ప్రజల రోజువారీ జీవితంలో ఉపయోగపడే ఉత్పత్తులను మనమే పరిశోధించి, అభివృద్ధి చేసి, అందుబాటు ధరల్లో మార్కెట్లోకి తీసుకురాగలిగితే ఎలా ఉంటుంది?</p>
@@ -530,6 +550,7 @@ dialog .btn{width:100%}
     <blockquote>మా నమ్మకం ఒక్కటే — మంచి ఉత్పత్తి అనేది కేవలం అమ్ముడవ్వడం కోసం కాదు, ప్రజల జీవితాల్లో నిజమైన ఉపయోగాన్ని తీసుకురావడం కోసం ఉండాలి.</blockquote>
     <p>ఇదే సత్యం ఇండస్ట్రీస్ ఆలోచన. ఇదే మా ప్రయాణం. ఇదే మా భవిష్యత్తు లక్ష్యం.</p>
     <p class="tag">సత్యం ఇండస్ట్రీస్ – ప్రజల అవసరాల నుంచి పుట్టే ఆవిష్కరణలు.</p>
+    </div>
     <div class="who"><b>Raparthi Nagaraju</b><span>Founder &amp; Managing Director, Satyam Industries</span></div>
    </div>
   </div>
@@ -707,6 +728,9 @@ wireWA();
 const nav=$("#nav"),menu=$("#menu");
 menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"));
 nav.onclick=e=>{if(e.target.tagName==="A"){nav.classList.remove("open");menu.setAttribute("aria-expanded",false)}};
+// founder story "Read more" (phones only; the button is hidden on wider screens)
+const rm=$(".readmore"),more=$("#storyMore");
+rm.onclick=()=>{const open=rm.getAttribute("aria-expanded")!=="true";rm.setAttribute("aria-expanded",open);more.classList.toggle("open",open);rm.textContent=open?"తక్కువ చూపించు · Show less":"ఇంకా చదవండి · Read more";if(!open)rm.scrollIntoView({block:"center"})};
 }
 </script>
 </body>
